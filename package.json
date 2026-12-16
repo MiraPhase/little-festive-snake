@@ -1,0 +1,11 @@
+{
+  "name": "little-festive-snake",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A hand-painted, sixty-second holiday. Six places, thirty treats, one little snake.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

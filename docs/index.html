@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="christmas">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#183e6d">
+  <meta name="description" content="小蛇过节：六个节日，三十种点心，一分钟的手绘小冒险。Little Snake · A tiny holiday in sixty seconds.">
+  <title>小蛇过节 · Little Snake</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/happy-chinese.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/caveat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/friends.webp" as="image">
+  <link rel="preload" href="./assets/holiday-foods.webp" as="image">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="game-section" data-state="ready">
+  <div id="world" aria-hidden="true"><div id="scenery"></div><div id="weather"></div></div>
+  <header class="toolbar">
+    <button id="album-button" type="button" class="paper album-link">
+      <span data-icon="book"></span><span data-i18n="album">节日手账</span>
+      <b id="stamp-count">0/6</b>
+    </button>
+    <div class="tools">
+      <button class="paper tool" id="sound-button" type="button" aria-pressed="false" aria-label="打开声音" data-icon="mute"></button>
+      <button class="paper tool" id="help-button" type="button" aria-label="怎么玩" data-icon="help"></button>
+      <button class="paper tool language" id="language-button" type="button" aria-label="Switch to English">EN</button>
+    </div>
+  </header>
+
+  <section id="welcome">
+    <div class="main-title">
+      <h1 aria-label="小蛇过节"><span>小</span><span>蛇</span><span>过</span><span>节</span></h1>
+      <div class="subtitle" aria-hidden="true"><i></i><span id="subtitle">Little Snake</span><i></i></div>
+    </div>
+    <div class="hero" id="hero">
+      <div class="ground-shadow"></div>
+      <button type="button" id="charm" aria-label="一点小惊喜">
+        <span class="mascot" id="mascot"></span>
+      </button>
+      <div class="float-sparkles" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="tiny-toast" id="tiny-toast" role="status" hidden></div>
+    </div>
+    <div class="launch">
+      <button id="start-button" type="button" class="big primary"><span data-i18n="play">来一局</span></button>
+      <button id="daily-button" type="button" class="big daily"><span data-icon="calendar"></span><span data-i18n="daily">每日挑战</span></button>
+    </div>
+    <nav id="festival-picker" class="festival-picker" aria-label="选择节日"></nav>
+  </section>
+
+  <section id="playing" hidden>
+    <div class="play-frame">
+      <div class="hud">
+        <button class="hud-control" id="theme-button" aria-label="切换节日"></button>
+        <span class="timer" id="timer"><span data-icon="clock"></span><b id="seconds">60</b><span>s</span></span>
+        <div class="scorebox" id="scorebox"><span data-icon="trophy"></span><b id="score">0</b><span id="score-pop" aria-hidden="true"></span></div>
+        <button class="hud-control" type="button" id="pause-button" aria-label="暂停游戏" data-icon="pause"></button>
+      </div>
+      <div class="board" id="board" tabindex="0" role="application" aria-label="方向键或 WASD 移动，空格暂停">
+        <div class="corner corner-top" id="corner-top" aria-hidden="true"></div>
+        <div class="corner corner-bottom" id="corner-bottom" aria-hidden="true"></div>
+        <canvas id="game-canvas" width="544" height="544" aria-hidden="true"></canvas>
+        <div id="message" hidden>
+          <div id="result-friend" aria-hidden="true" class="mascot"></div>
+          <h2 id="message-title"></h2>
+          <p id="message-subtitle"></p>
+          <div id="result-tag" hidden></div>
+          <div class="message-actions">
+            <button class="big primary" id="message-primary"></button>
+            <button class="big secondary" id="message-secondary"></button>
+          </div>
+          <button class="plain" id="message-card" hidden><span data-icon="card"></span><span data-i18n="postcard">查看明信片</span></button>
+        </div>
+        <canvas id="celebration-canvas" width="544" height="544" aria-hidden="true"></canvas>
+      </div>
+      <div class="quest" id="quest">
+        <div id="ready-count" class="ready-count" aria-live="polite" hidden></div>
+        <div id="task-progress" role="img"></div>
+        <div id="task-hint"></div>
+        <button type="button" id="review-knot" aria-controls="message" hidden></button>
+      </div>
+    </div>
+    <div class="play-controls">
+      <div id="rest-actions" hidden>
+        <div class="rest-row">
+          <button class="big primary" id="resume-round"><span data-icon="play"></span><span data-i18n="resume">继续玩</span></button>
+          <button class="big secondary" id="rest-button"><span data-icon="home"></span><span data-i18n="rest">回首页</span></button>
+        </div>
+        <div id="pause-tools">
+          <button class="paper tool" id="pause-sound" data-icon="mute" aria-pressed="false" aria-label="打开声音"></button>
+          <button class="paper tool" id="pause-help" data-icon="help" aria-label="怎么玩"></button>
+          <button class="paper tool language" id="pause-language" aria-label="Switch to English">EN</button>
+        </div>
+      </div>
+      <div class="key-help">
+        <div><kbd>WASD</kbd><span data-i18n="move">移动</span><kbd data-i18n="space">空格</kbd><span data-i18n="pause">暂停</span></div>
+      </div>
+      <div class="direction-pad" role="group" aria-label="方向键" id="direction-pad">
+        <button class="paper" data-direction="up" type="button" data-icon="up" aria-label="向上"></button>
+        <button class="paper" data-direction="left" type="button" data-icon="up" aria-label="向左"></button>
+        <button class="paper" data-direction="down" type="button" data-icon="up" aria-label="向下"></button>
+        <button class="paper" data-direction="right" type="button" data-icon="up" aria-label="向右"></button>
+      </div>
+    </div>
+  </section>
+  <dialog id="panel" aria-labelledby="panel-title">
+    <div class="panel-paper">
+      <button id="panel-close" class="close" type="button" data-icon="close" aria-label="关闭"></button>
+      <h2 id="panel-title"></h2>
+      <div id="panel-body"></div>
+    </div>
+  </dialog>
+  <p class="sr-only" id="game-announcement" aria-live="polite" aria-atomic="true"></p>
+  <noscript>请开启 JavaScript 来玩《小蛇过节》。Enable JavaScript to play.</noscript>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
