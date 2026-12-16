@@ -144,6 +144,8 @@ test('storage disabled or malformed: play remains available, invalid historic va
 });
 test('all theme modules, images and fonts are local, translated, and included',async()=>{
   const index=await readFile(new URL('../docs/index.html',import.meta.url),'utf8');
+  const welcome=index.split('<section id="welcome">')[1].split('</section>')[0];
+  assert.ok(welcome.includes('<a class="maker-link" href="https://github.com/MiraPhase/little-festive-snake" target="_blank" rel="noopener noreferrer">'));
   assert.equal(new Set(THEMES.map(t=>t.row)).size,6);assert.equal(new Set(THEMES.map(t=>t.sprite)).size,6);
   for(const t of THEMES){
     assert.equal(byId(t.id),t);assert.equal(t.foods.length,5);assert.equal(t.names.length,5);
